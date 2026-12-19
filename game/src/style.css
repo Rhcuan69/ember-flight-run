@@ -1,0 +1,34 @@
+/* Ember Flight Run — page chrome. The game itself is one canvas; this file
+   only centres it on a dusk backdrop and keeps it crisp at any window size. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #3a2b52 0%, transparent 60%),
+    radial-gradient(900px 420px at 85% 110%, #57263a 0%, transparent 55%),
+    #14101f;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: #f5e9d6;
+  overflow: hidden;
+}
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+canvas#sky {
+  width: min(1280px, calc(100vw - 24px), calc((100vh - 24px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 190, 120, 0.18),
+    0 0 90px rgba(255, 140, 66, 0.12);
+  background: #1b1630;
+  cursor: crosshair;
+}
+#fallback { text-align: center; max-width: 34rem; }
+#fallback h1 { letter-spacing: 0.04em; }
